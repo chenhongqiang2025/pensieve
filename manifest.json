@@ -1,0 +1,42 @@
+{
+  "name": "Pensieve · Richard Chen",
+  "short_name": "Pensieve",
+  "description": "A private pensieve — prompts, conversations, and logs across all projects.",
+  "id": "/pensieve/",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F5F1EA",
+  "theme_color": "#F5F1EA",
+  "lang": "en",
+  "categories": ["productivity", "personal"],
+  "icons": [
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-maskable.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "New entry",
+      "short_name": "New",
+      "url": "./admin.html#new",
+      "description": "Write a new entry"
+    },
+    {
+      "name": "Timeline",
+      "short_name": "Timeline",
+      "url": "./",
+      "description": "Browse all entries"
+    }
+  ]
+}

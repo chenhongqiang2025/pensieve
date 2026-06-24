@@ -1,0 +1,23 @@
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Local-only / scratch
+/scratch/
+/local/
+*.local.*
+.env
+.env.local
+
+# Build artifacts (none expected, but defensive)
+node_modules/
+dist/
+build/

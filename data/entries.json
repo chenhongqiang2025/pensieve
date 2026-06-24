@@ -1,0 +1,19 @@
+{
+  "$schema": "Each entry: { id (yyyymmdd-hhmm-slug), slug, date (ISO), title, title_zh?, project ('KuaKua'|'3RBeauty'|'Pensieve'|'Personal'|'Other'), kind ('log'|'prompt'|'conversation'|'reflection'|'reference'), tags[], body (markdown), pinned (boolean), published (boolean) }",
+  "version": 1,
+  "entries": [
+    {
+      "id": "20260624-1600-pensieve-launch",
+      "slug": "pensieve-launch",
+      "date": "2026-06-24T16:00:00+08:00",
+      "title": "Pensieve is born",
+      "title_zh": "思之器诞生",
+      "project": "Pensieve",
+      "kind": "log",
+      "tags": ["launch", "meta", "self-reference"],
+      "pinned": true,
+      "published": true,
+      "body": "Today I built a Pensieve.\n\nIn the books, a Pensieve is a stone basin that holds the memories you take out of your head — so you can examine them later, from outside yourself, with the distance time gives.\n\nThat's what this site is.\n\n## Why\n\nI'm building multiple things in parallel — **3RBeauty**, **KUAKUA 夸夸**, and whatever comes next. Every project generates a long trail of artifacts:\n\n- the prompts I used to think things through with Claude\n- the conversations that produced the actual decisions\n- the iteration logs (v1.0 → v1.1.0 → v1.1.2…)\n- screenshots of weird bugs\n- the random reflections that don't fit anywhere else\n\nIf I don't put these somewhere durable, they evaporate. WeChat history disappears. Notion gets reorganized. Old chats get truncated by context limits.\n\nThe Pensieve fixes that. **One place. Forever owned. Searchable.**\n\n## What lives here\n\nFive kinds of entries:\n\n- **`log`** — a dated milestone or progress note (\"v1.1.2 shipped\", \"first revenue\", \"feature X considered and rejected\")\n- **`prompt`** — a prompt I wrote that turned out to be useful, with the reason it worked\n- **`conversation`** — a Claude/ChatGPT/agent conversation pasted in raw, so I can find it again\n- **`reflection`** — meta thoughts that don't belong in any project's repo\n- **`reference`** — useful URLs, articles, snippets I want to be able to find again\n\nFiltered by project, by kind, by tag, by full-text search.\n\n## Architecture\n\nSame stack as KUAKUA, on purpose:\n\n- Single `index.html` + `admin.html`, no build step\n- Content in `data/entries.json`, versioned in git\n- Admin uses a GitHub PAT to commit straight from the browser\n- Hosted on GitHub Pages\n- Installable to iPhone as a PWA\n- All durable; will outlive me\n\nThe `BRAND` object at the top of `index.html` makes the whole site re-skinnable — if I ever start a fourth project, I fork this, change five lines, and have a new pensieve in 10 minutes.\n\n## The first entry is always the hardest\n\nBut it's done. Now I write."
+    }
+  ]
+}

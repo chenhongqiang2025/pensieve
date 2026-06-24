@@ -1,0 +1,1477 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#F5F1EA" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#14130F" media="(prefers-color-scheme: dark)" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="format-detection" content="telephone=no" />
+
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.json" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Pensieve · Admin" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.svg" />
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+
+  <title>Pensieve · Admin</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" />
+
+  <style>
+    :root {
+      --p-font-serif: "Spectral", Georgia, serif;
+      --p-font-sans:  "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+      --p-font-mono:  "JetBrains Mono", ui-monospace, Menlo, monospace;
+
+      --p-bg:         #F5F1EA;
+      --p-bg-elev:    #EEE7DC;
+      --p-bg-deep:    #E5DCCC;
+      --p-text:       #1A1815;
+      --p-text-soft:  #4A4540;
+      --p-text-mute:  #8C857C;
+      --p-border:     #DCD2C2;
+      --p-border-soft: #E8E0D2;
+      --p-accent:     #2C5F5D;
+      --p-accent-soft: rgba(44, 95, 93, 0.10);
+      --p-accent-deep: #1E4341;
+      --p-danger:     #B04F3F;
+      --p-success:    #4A7A52;
+
+      --p-radius-sm:  4px;
+      --p-radius:     8px;
+      --p-radius-lg:  14px;
+      --p-radius-pill: 999px;
+
+      --p-dur-fast:   140ms;
+      --p-dur:        220ms;
+      --p-ease:       cubic-bezier(0.4, 0, 0.2, 1);
+
+      --p-topbar-h:   60px;
+      --p-shadow:     0 8px 28px rgba(26, 24, 21, 0.10);
+    }
+
+    [data-theme="dark"] {
+      --p-bg:         #14130F;
+      --p-bg-elev:    #1E1C18;
+      --p-bg-deep:    #28251F;
+      --p-text:       #EDE5D7;
+      --p-text-soft:  #BFB4A0;
+      --p-text-mute:  #6F665A;
+      --p-border:     #2A2620;
+      --p-border-soft: #221F1B;
+      --p-accent:     #7EB5A6;
+      --p-accent-soft: rgba(126, 181, 166, 0.12);
+      --p-accent-deep: #A8D4CC;
+      --p-danger:     #D9806C;
+      --p-success:    #8FB39F;
+      --p-shadow:     0 8px 28px rgba(0, 0, 0, 0.4);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--p-bg);
+      color: var(--p-text);
+      font-family: var(--p-font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; cursor: pointer; background: none; border: 0; color: inherit; padding: 0; }
+    input, textarea, select { font: inherit; color: inherit; }
+    ::selection { background: var(--p-accent-soft); color: var(--p-text); }
+    code { font-family: var(--p-font-mono); font-size: 0.9em; background: var(--p-bg-elev); padding: 1px 5px; border-radius: 3px; }
+
+    /* ===== Gate ===== */
+    .gate {
+      position: fixed; inset: 0; z-index: 100;
+      background: var(--p-bg);
+      display: flex; align-items: center; justify-content: center;
+      padding: 20px;
+      transition: opacity var(--p-dur) var(--p-ease);
+    }
+    .gate.is-hidden { opacity: 0; pointer-events: none; }
+    .gate__inner {
+      max-width: 460px; width: 100%;
+      background: var(--p-bg-elev);
+      border: 1px solid var(--p-border);
+      border-radius: var(--p-radius-lg);
+      box-shadow: var(--p-shadow);
+      padding: 40px 36px;
+    }
+    .gate__brand {
+      display: flex; align-items: center; gap: 10px;
+      margin-bottom: 28px;
+    }
+    .gate__brand-mark {
+      width: 32px; height: 32px;
+      display: inline-flex; align-items: center; justify-content: center;
+      background: var(--p-accent); color: var(--p-bg);
+      border-radius: 50%;
+      font-family: var(--p-font-serif);
+      font-style: italic; font-size: 16px;
+    }
+    .gate__brand-name {
+      font-family: var(--p-font-serif);
+      font-size: 18px;
+      letter-spacing: 0.02em;
+    }
+    .gate__title {
+      font-family: var(--p-font-serif);
+      font-size: 32px;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin: 0 0 10px;
+      font-weight: 400;
+    }
+    .gate__sub {
+      color: var(--p-text-soft);
+      font-size: 14px;
+      margin: 0 0 24px;
+    }
+    .gate__hint {
+      margin: 14px 0 0;
+      font-size: 13px;
+      color: var(--p-text-mute);
+      line-height: 1.55;
+    }
+    .gate__hint code { background: var(--p-bg); }
+
+    /* ===== Topbar (after auth) ===== */
+    .topbar {
+      position: sticky; top: 0; z-index: 30;
+      height: var(--p-topbar-h);
+      background: rgba(245, 241, 234, 0.92);
+      backdrop-filter: saturate(140%) blur(10px);
+      -webkit-backdrop-filter: saturate(140%) blur(10px);
+      border-bottom: 1px solid var(--p-border-soft);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 28px;
+    }
+    [data-theme="dark"] .topbar { background: rgba(20, 19, 15, 0.92); }
+    .topbar__brand {
+      display: flex; align-items: center; gap: 10px;
+      font-family: var(--p-font-serif);
+      font-size: 17px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+    }
+    .topbar__role {
+      font-family: var(--p-font-mono);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--p-text-mute);
+      padding: 3px 8px;
+      border-radius: var(--p-radius-pill);
+      background: var(--p-bg-elev);
+      margin-left: 4px;
+    }
+    .topbar__right { display: flex; align-items: center; gap: 14px; }
+    .topbar__user {
+      font-size: 12px;
+      color: var(--p-text-mute);
+    }
+    .topbar__user code {
+      font-size: 12px;
+      background: var(--p-bg-elev);
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: var(--p-text);
+    }
+
+    /* ===== Layout ===== */
+    .layout {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      min-height: calc(100vh - var(--p-topbar-h));
+    }
+    @supports (height: 100dvh) {
+      .layout { min-height: calc(100dvh - var(--p-topbar-h)); }
+    }
+
+    .sidebar {
+      border-right: 1px solid var(--p-border-soft);
+      background: var(--p-bg-elev);
+      padding: 24px;
+      max-height: calc(100vh - var(--p-topbar-h));
+      overflow-y: auto;
+      position: sticky;
+      top: var(--p-topbar-h);
+    }
+    @supports (height: 100dvh) {
+      .sidebar { max-height: calc(100dvh - var(--p-topbar-h)); }
+    }
+    .sidebar__head {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 18px;
+    }
+    .sidebar__title {
+      font-family: var(--p-font-mono);
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--p-text-mute);
+      margin: 0;
+    }
+    .sidebar__list { display: flex; flex-direction: column; gap: 4px; }
+    .entry-item {
+      padding: 12px 14px;
+      border-radius: var(--p-radius);
+      cursor: pointer;
+      transition: background var(--p-dur-fast) var(--p-ease);
+      border: 1px solid transparent;
+    }
+    .entry-item:hover { background: var(--p-bg); }
+    .entry-item.is-active {
+      background: var(--p-bg);
+      border-color: var(--p-border);
+    }
+    .entry-item__meta {
+      display: flex; gap: 8px; align-items: center;
+      font-family: var(--p-font-mono);
+      font-size: 10px;
+      color: var(--p-text-mute);
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+    }
+    .entry-item__kind {
+      padding: 1px 6px;
+      border-radius: var(--p-radius-pill);
+      background: var(--p-accent-soft);
+      color: var(--p-accent);
+      font-variant: small-caps;
+      letter-spacing: 0.08em;
+      font-family: var(--p-font-sans);
+      font-size: 10px;
+    }
+    [data-theme="dark"] .entry-item__kind { color: var(--p-accent-deep); }
+    .entry-item__title {
+      font-family: var(--p-font-serif);
+      font-size: 15px;
+      font-weight: 500;
+      line-height: 1.3;
+      color: var(--p-text);
+      letter-spacing: -0.01em;
+    }
+    .entry-item__pinned {
+      color: var(--p-text);
+      margin-left: 4px;
+    }
+
+    /* ===== Editor ===== */
+    .editor { padding: 32px 40px 120px; max-width: 880px; }
+    .editor__head {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+    .editor__title-text {
+      font-family: var(--p-font-serif);
+      font-size: 24px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      margin: 0;
+    }
+    .editor__actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .editor__status {
+      font-family: var(--p-font-mono);
+      font-size: 11px;
+      color: var(--p-text-mute);
+      letter-spacing: 0.04em;
+      margin-right: 8px;
+    }
+    .editor__status--dirty::before { content: "●"; color: var(--p-danger); margin-right: 5px; }
+    .editor__status--saved::before { content: "●"; color: var(--p-success); margin-right: 5px; }
+
+    .editor__empty {
+      text-align: center;
+      padding: 80px 24px;
+      color: var(--p-text-mute);
+      font-style: italic;
+      font-family: var(--p-font-serif);
+      font-size: 18px;
+    }
+
+    /* ===== Buttons ===== */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      height: 36px;
+      padding: 0 16px;
+      border-radius: var(--p-radius);
+      background: var(--p-bg-elev);
+      border: 1px solid var(--p-border-soft);
+      color: var(--p-text-soft);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      transition: all var(--p-dur-fast) var(--p-ease);
+    }
+    .btn:hover { background: var(--p-bg); border-color: var(--p-border); color: var(--p-text); }
+    .btn--primary {
+      background: var(--p-accent);
+      color: #F5F1EA;
+      border-color: var(--p-accent);
+    }
+    .btn--primary:hover { background: var(--p-accent-deep); border-color: var(--p-accent-deep); color: #F5F1EA; }
+    [data-theme="dark"] .btn--primary { color: var(--p-bg); }
+    [data-theme="dark"] .btn--primary:hover { background: var(--p-accent-deep); color: var(--p-bg); }
+    .btn--ghost { background: transparent; }
+    .btn--danger { color: var(--p-danger); }
+    .btn--danger:hover { background: var(--p-danger); color: var(--p-bg); border-color: var(--p-danger); }
+    .btn--full { width: 100%; }
+    .btn[disabled] { opacity: 0.5; cursor: not-allowed; }
+
+    /* ===== Form fields ===== */
+    .field { margin-bottom: 22px; }
+    .field__label {
+      display: block;
+      font-family: var(--p-font-mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--p-text-mute);
+      margin-bottom: 8px;
+    }
+    .field__input,
+    .field__textarea,
+    .field__select {
+      width: 100%;
+      background: var(--p-bg);
+      border: 1px solid var(--p-border-soft);
+      border-radius: var(--p-radius);
+      padding: 10px 14px;
+      color: var(--p-text);
+      font-family: var(--p-font-sans);
+      font-size: 14px;
+      transition: all var(--p-dur-fast) var(--p-ease);
+    }
+    .field__textarea { font-family: var(--p-font-mono); font-size: 13px; resize: vertical; min-height: 96px; line-height: 1.6; }
+    .field__input:focus,
+    .field__textarea:focus,
+    .field__select:focus {
+      outline: none;
+      border-color: var(--p-accent);
+      box-shadow: 0 0 0 3px var(--p-accent-soft);
+    }
+    .field__input--title {
+      font-family: var(--p-font-serif);
+      font-size: 26px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      padding: 14px 18px;
+    }
+    .field__input--title-zh {
+      font-family: "Noto Serif SC", var(--p-font-serif);
+      font-size: 18px;
+      font-weight: 400;
+    }
+    .field__row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .field__textarea--body {
+      min-height: 380px;
+      max-height: 70vh;
+    }
+    .field__textarea--excerpt { min-height: 64px; }
+
+    /* Tags input */
+    .tags {
+      display: flex; flex-wrap: wrap; gap: 6px;
+      padding: 8px;
+      background: var(--p-bg);
+      border: 1px solid var(--p-border-soft);
+      border-radius: var(--p-radius);
+      align-items: center;
+    }
+    .tags:focus-within { border-color: var(--p-accent); box-shadow: 0 0 0 3px var(--p-accent-soft); }
+    .tag {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 10px;
+      background: var(--p-bg-elev);
+      border-radius: var(--p-radius-pill);
+      font-size: 12px;
+      color: var(--p-text-soft);
+      border: 1px solid var(--p-border-soft);
+    }
+    .tag button {
+      color: var(--p-text-mute);
+      font-size: 14px; line-height: 1;
+      transition: color var(--p-dur-fast) var(--p-ease);
+    }
+    .tag button:hover { color: var(--p-danger); }
+    .tags input {
+      flex: 1; min-width: 100px;
+      border: 0; outline: 0;
+      background: transparent;
+      font-size: 13px;
+      padding: 4px 6px;
+    }
+
+    /* Pin toggle */
+    .pin-toggle {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 8px 12px;
+      background: var(--p-bg);
+      border: 1px solid var(--p-border-soft);
+      border-radius: var(--p-radius);
+      cursor: pointer;
+      transition: all var(--p-dur-fast) var(--p-ease);
+      font-size: 13px;
+      color: var(--p-text-soft);
+    }
+    .pin-toggle.is-on {
+      background: var(--p-accent-soft);
+      border-color: var(--p-accent);
+      color: var(--p-accent);
+    }
+    [data-theme="dark"] .pin-toggle.is-on { color: var(--p-accent-deep); }
+
+    /* Body editor toolbar */
+    .md-toolbar {
+      display: flex; gap: 2px;
+      padding: 6px;
+      background: var(--p-bg);
+      border: 1px solid var(--p-border-soft);
+      border-bottom: 0;
+      border-radius: var(--p-radius) var(--p-radius) 0 0;
+      flex-wrap: wrap;
+    }
+    .md-toolbar button {
+      width: 32px; height: 32px;
+      display: inline-flex; align-items: center; justify-content: center;
+      border-radius: var(--p-radius-sm);
+      color: var(--p-text-mute);
+      font-size: 13px; font-weight: 500;
+      transition: all var(--p-dur-fast) var(--p-ease);
+    }
+    .md-toolbar button:hover { background: var(--p-bg-elev); color: var(--p-text); }
+    .md-toolbar__sep {
+      width: 1px; height: 20px; background: var(--p-border-soft);
+      margin: 6px 4px; align-self: center;
+    }
+    .field__textarea.is-attached {
+      border-top-left-radius: 0; border-top-right-radius: 0;
+    }
+
+    /* Preview pane */
+    .preview {
+      display: none;
+      background: var(--p-bg);
+      border: 1px solid var(--p-border-soft);
+      border-radius: var(--p-radius);
+      padding: 24px 28px;
+      max-height: 70vh; overflow-y: auto;
+      font-family: var(--p-font-serif);
+      font-size: 17px;
+      line-height: 1.75;
+    }
+    .preview.is-on { display: block; }
+    .preview p { margin: 0 0 1em; }
+    .preview h2 { font-family: var(--p-font-serif); font-size: 24px; margin: 1.3em 0 0.4em; font-weight: 500; }
+    .preview h3 { font-family: var(--p-font-serif); font-size: 20px; margin: 1.2em 0 0.4em; font-weight: 500; }
+    .preview ul, .preview ol { padding-left: 1.4em; margin: 0 0 1em; }
+    .preview a { color: var(--p-accent); border-bottom: 1px solid var(--p-accent-soft); }
+    .preview pre {
+      font-family: var(--p-font-mono);
+      font-size: 13px;
+      background: var(--p-bg-elev);
+      border: 1px solid var(--p-border-soft);
+      border-radius: var(--p-radius);
+      padding: 16px;
+      overflow-x: auto;
+    }
+    .preview code { background: var(--p-bg-elev); border: 1px solid var(--p-border-soft); }
+    .preview blockquote { border-left: 3px solid var(--p-accent); padding-left: 16px; margin: 1em 0; color: var(--p-text-soft); font-style: italic; }
+    .preview img { max-width: 100%; height: auto; border-radius: var(--p-radius); margin: 1em 0; }
+    .preview hr { border: 0; border-top: 1px solid var(--p-border); margin: 2em auto; width: 60px; }
+
+    /* Toast */
+    .toast {
+      position: fixed; left: 50%; bottom: 24px;
+      transform: translate(-50%, 8px);
+      background: var(--p-text); color: var(--p-bg);
+      padding: 12px 20px;
+      border-radius: var(--p-radius-pill);
+      font-size: 13px; font-weight: 500;
+      opacity: 0; visibility: hidden;
+      transition: all var(--p-dur) var(--p-ease);
+      z-index: 200;
+      max-width: 90vw;
+      box-shadow: var(--p-shadow);
+      text-align: center;
+    }
+    .toast.is-shown { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+    .toast--error { background: var(--p-danger); color: #F5F1EA; }
+    .toast--success { background: var(--p-success); color: #F5F1EA; }
+
+    /* Confirm dialog */
+    .confirm-back {
+      position: fixed; inset: 0; z-index: 150;
+      background: rgba(20, 19, 15, 0.5);
+      display: none; align-items: center; justify-content: center;
+      padding: 20px;
+    }
+    .confirm-back.is-shown { display: flex; }
+    .confirm {
+      max-width: 420px; width: 100%;
+      background: var(--p-bg);
+      border: 1px solid var(--p-border);
+      border-radius: var(--p-radius-lg);
+      padding: 28px;
+      box-shadow: var(--p-shadow);
+    }
+    .confirm__title { font-family: var(--p-font-serif); font-size: 22px; margin: 0 0 8px; font-weight: 500; }
+    .confirm__body { color: var(--p-text-soft); margin: 0 0 20px; font-size: 14px; line-height: 1.55; }
+    .confirm__actions { display: flex; gap: 8px; justify-content: flex-end; }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 980px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar {
+        position: static;
+        max-height: none;
+        padding: 20px;
+      }
+      .editor { padding: 24px 20px 100px; }
+      .field__row { grid-template-columns: 1fr; }
+      .topbar__user { display: none; }
+    }
+    @media (max-width: 480px) {
+      .topbar { padding: 0 16px; }
+      .editor { padding: 20px 16px 100px; }
+      .editor__title-text { font-size: 20px; }
+    }
+
+    /* iOS / touch polish */
+    @supports (padding: env(safe-area-inset-top)) {
+      .topbar {
+        padding-left: max(28px, env(safe-area-inset-left));
+        padding-right: max(28px, env(safe-area-inset-right));
+        padding-top: env(safe-area-inset-top);
+        height: calc(var(--p-topbar-h) + env(safe-area-inset-top));
+      }
+      .editor { padding-bottom: max(120px, calc(120px + env(safe-area-inset-bottom))); }
+      .toast { bottom: max(24px, calc(24px + env(safe-area-inset-bottom))); }
+    }
+    @media (display-mode: standalone) {
+      .topbar { padding-top: max(env(safe-area-inset-top), 12px); }
+    }
+    @media (max-width: 768px), (pointer: coarse) {
+      .field__input,
+      .field__textarea,
+      .field__select,
+      .tags input,
+      .gate__inner input {
+        font-size: 16px;
+      }
+      .field__input--title { font-size: 24px; }
+      .field__textarea { font-size: 14px; }
+      .md-toolbar button { width: 44px; height: 44px; font-size: 15px; }
+      .btn { min-height: 44px; padding: 0 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========== Gate (PAT entry) ========== -->
+  <div class="gate" id="gate" role="dialog" aria-modal="true">
+    <div class="gate__inner">
+      <div class="gate__brand">
+        <span class="gate__brand-mark" aria-hidden="true">P</span>
+        <span class="gate__brand-name">Pensieve · Admin</span>
+      </div>
+      <h1 class="gate__title">Sign in.</h1>
+      <p class="gate__sub">Paste your GitHub fine-grained PAT to edit entries. The token stays in this browser's localStorage; it never touches a server.</p>
+      <form id="gateForm">
+        <div class="field">
+          <label class="field__label" for="gatePat">Personal Access Token</label>
+          <input
+            type="password" id="gatePat" required
+            class="field__input"
+            placeholder="github_pat_..."
+            autocomplete="off"
+            autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="text"
+          />
+        </div>
+        <button type="submit" id="gateSubmit" class="btn btn--primary btn--full">Verify &amp; continue</button>
+        <p class="gate__hint" id="gateHint">
+          Token must be fine-grained, scoped to <code>chenhongqiang2025/pensieve</code>, with <code>Contents: Read and write</code>.
+          <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noreferrer" style="color: var(--p-accent);">Generate one →</a>
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========== Topbar ========== -->
+  <div class="topbar" id="topbar" style="display:none;">
+    <div class="topbar__brand">
+      <span class="gate__brand-mark" aria-hidden="true">P</span>
+      Pensieve
+      <span class="topbar__role">admin</span>
+    </div>
+    <div class="topbar__right">
+      <span class="topbar__user" id="topbarUser"></span>
+      <button class="btn btn--ghost" id="themeBtn" aria-label="Toggle theme">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      </button>
+      <a class="btn btn--ghost" href="./" target="_blank" rel="noreferrer">View site ↗</a>
+      <button class="btn btn--ghost" id="signOutBtn">Sign out</button>
+    </div>
+  </div>
+
+  <!-- ========== Layout: sidebar + editor ========== -->
+  <div class="layout" id="layout" style="display:none;">
+
+    <aside class="sidebar">
+      <div class="sidebar__head">
+        <h3 class="sidebar__title">Entries</h3>
+        <button class="btn btn--primary" id="newBtn">+ New</button>
+      </div>
+      <div class="sidebar__list" id="entryList"></div>
+    </aside>
+
+    <section class="editor">
+      <div id="emptyState" class="editor__empty">
+        Select an entry on the left, or start a new one.
+      </div>
+
+      <form id="editorForm" style="display:none;">
+        <div class="editor__head">
+          <h2 class="editor__title-text" id="editorTitle">New entry</h2>
+          <div class="editor__actions">
+            <span class="editor__status" id="editStatus">idle</span>
+            <button type="button" class="btn btn--ghost" id="previewToggle">Preview</button>
+            <button type="button" class="btn btn--danger" id="deleteBtn" style="display:none;">Delete</button>
+            <button type="submit" class="btn btn--primary" id="publishBtn">Publish</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="fTitle">Title</label>
+          <input class="field__input field__input--title" id="fTitle" placeholder="What's worth remembering?" autocapitalize="sentences" />
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="fTitleZh">中文标题 (optional)</label>
+          <input class="field__input field__input--title-zh" id="fTitleZh" placeholder="中文标题（可选）" />
+        </div>
+
+        <div class="field">
+          <div class="field__row">
+            <div>
+              <label class="field__label" for="fDate">Date</label>
+              <input class="field__input" id="fDate" type="datetime-local" />
+            </div>
+            <div>
+              <label class="field__label" for="fProject">Project</label>
+              <select class="field__select" id="fProject"></select>
+            </div>
+            <div>
+              <label class="field__label" for="fKind">Kind</label>
+              <select class="field__select" id="fKind"></select>
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="tagsInput">Tags</label>
+          <div class="tags" id="tagsContainer">
+            <input id="tagsInput" placeholder="Press Enter or comma to add" autocapitalize="none" autocorrect="off" spellcheck="false" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field__label">Options</label>
+          <button type="button" class="pin-toggle" id="pinToggle">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 17v5"/><path d="M9 2h6l1 6c.6.4 1 1.2 1 2 0 1.7-1.3 3-3 3h-4c-1.7 0-3-1.3-3-3 0-.8.4-1.6 1-2l1-6z"/>
+            </svg>
+            <span id="pinLabel">Pin to top</span>
+          </button>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="fBody">Body · Markdown</label>
+          <div class="md-toolbar">
+            <button type="button" data-md="bold" title="Bold (Ctrl+B)"><strong>B</strong></button>
+            <button type="button" data-md="italic" title="Italic (Ctrl+I)"><em>I</em></button>
+            <button type="button" data-md="h2" title="Heading 2">H2</button>
+            <button type="button" data-md="h3" title="Heading 3">H3</button>
+            <span class="md-toolbar__sep"></span>
+            <button type="button" data-md="link" title="Link (Ctrl+K)">↗</button>
+            <button type="button" data-md="code" title="Inline code">{}</button>
+            <button type="button" data-md="codeblock" title="Code block">⌘</button>
+            <button type="button" data-md="quote" title="Quote">"</button>
+            <button type="button" data-md="list" title="List">•</button>
+            <button type="button" data-md="hr" title="Horizontal rule">—</button>
+            <span class="md-toolbar__sep"></span>
+            <button type="button" data-md="image" title="Upload image">🖼</button>
+          </div>
+          <textarea class="field__textarea field__textarea--body is-attached" id="fBody" placeholder="Write in Markdown. Paste long prompts or conversations here, they're safe forever." autocapitalize="sentences"></textarea>
+          <input type="file" id="imageInput" accept="image/*" style="display:none;" />
+        </div>
+
+        <div class="field">
+          <label class="field__label">Preview</label>
+          <div class="preview" id="preview"></div>
+        </div>
+
+      </form>
+    </section>
+  </div>
+
+  <!-- ========== Toast + Confirm ========== -->
+  <div class="toast" id="toast"></div>
+  <div class="confirm-back" id="confirmBack">
+    <div class="confirm">
+      <h3 class="confirm__title" id="confirmTitle">Are you sure?</h3>
+      <p class="confirm__body" id="confirmBody"></p>
+      <div class="confirm__actions">
+        <button class="btn btn--ghost" id="confirmCancel">Cancel</button>
+        <button class="btn btn--danger" id="confirmOk">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  /* =========================================================
+     ★ BRAND — keep in sync with index.html's BRAND.
+     Fork-and-rebrand: change OWNER/REPO and you have a new admin.
+     ========================================================= */
+  const BRAND = {
+    name: "Pensieve",
+    owner: "Richard Chen",
+    projects: ["Pensieve", "KuaKua", "3RBeauty", "Personal", "Other"],
+    kinds:    ["log", "prompt", "conversation", "reflection", "reference"]
+  };
+  const OWNER = "chenhongqiang2025";
+  const REPO  = "pensieve";
+  const ENTRIES_PATH = "data/entries.json";
+  const ASSETS_PREFIX = "assets/entries";
+  const API_BASE = "https://api.github.com";
+
+  const STORE = {
+    pat:   "pensieve.admin.pat",
+    user:  "pensieve.admin.user",
+    theme: "pensieve.theme"
+  };
+  const store = {
+    get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } },
+    set(k, v) { localStorage.setItem(k, JSON.stringify(v)); },
+    del(k) { localStorage.removeItem(k); }
+  };
+
+  /* =========================================================
+     1. State
+     ========================================================= */
+  const state = {
+    entries: [],
+    entriesSha: null,
+    current: null,
+    isNew: false,
+    dirty: false
+  };
+
+  /* =========================================================
+     2. Theme
+     ========================================================= */
+  function applyTheme() {
+    const theme = store.get(STORE.theme) || (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    document.documentElement.setAttribute("data-theme", theme);
+  }
+  applyTheme();
+  document.addEventListener("click", e => {
+    if (e.target.closest("#themeBtn")) {
+      const cur = document.documentElement.getAttribute("data-theme");
+      const next = cur === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      store.set(STORE.theme, next);
+    }
+  });
+
+  /* =========================================================
+     3. Utilities
+     ========================================================= */
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+
+  function nowISO() {
+    const d = new Date();
+    const off = -d.getTimezoneOffset();
+    const sign = off >= 0 ? "+" : "-";
+    const pad = n => String(Math.abs(n)).padStart(2, "0");
+    return d.getFullYear() + "-" + pad(d.getMonth()+1) + "-" + pad(d.getDate()) +
+      "T" + pad(d.getHours()) + ":" + pad(d.getMinutes()) + ":" + pad(d.getSeconds()) +
+      sign + pad(off/60|0) + ":" + pad(off%60);
+  }
+  function isoToInput(iso) {
+    // datetime-local needs YYYY-MM-DDTHH:MM in local time
+    const d = new Date(iso);
+    const pad = n => String(n).padStart(2, "0");
+    return d.getFullYear() + "-" + pad(d.getMonth()+1) + "-" + pad(d.getDate()) + "T" + pad(d.getHours()) + ":" + pad(d.getMinutes());
+  }
+  function inputToISO(v) {
+    if (!v) return nowISO();
+    return new Date(v).toISOString().replace(/\.\d+Z$/, "+00:00");
+  }
+  function slugify(s) {
+    return (s || "")
+      .toLowerCase()
+      .replace(/[^\w一-龥]+/g, "-")
+      .replace(/^-+|-+$/g, "")
+      .slice(0, 60) || "entry";
+  }
+  function genId(date, slug) {
+    const d = new Date(date);
+    const pad = n => String(n).padStart(2, "0");
+    return d.getFullYear() + pad(d.getMonth()+1) + pad(d.getDate()) + "-" + pad(d.getHours()) + pad(d.getMinutes()) + "-" + slug;
+  }
+
+  /* =========================================================
+     4. GitHub API
+     ========================================================= */
+  async function gh(path, init = {}) {
+    const pat = store.get(STORE.pat);
+    if (!pat) throw new Error("No PAT");
+    const url = path.startsWith("http") ? path : `${API_BASE}${path}`;
+    const res = await fetch(url, {
+      ...init,
+      headers: {
+        Authorization: `Bearer ${pat}`,
+        Accept: "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2022-11-28",
+        ...(init.headers || {})
+      }
+    });
+    if (!res.ok) {
+      const errText = await res.text();
+      const e = new Error(`GitHub ${res.status}: ${errText.slice(0, 200)}`);
+      e.status = res.status;
+      if (res.status === 403 && /not accessible by personal access token/i.test(errText)) e.code = "WRITE_DENIED";
+      else if (res.status === 404) e.code = "NOT_FOUND";
+      else if (res.status === 401) e.code = "BAD_TOKEN";
+      throw e;
+    }
+    return res.json();
+  }
+  async function ghGet(path) {
+    const data = await gh(`/repos/${OWNER}/${REPO}/contents/${encodeURI(path)}`);
+    const text = decodeURIComponent(escape(atob(data.content.replace(/\n/g, ""))));
+    return { sha: data.sha, text };
+  }
+  async function ghPut(path, content, message, sha) {
+    const b64 = btoa(unescape(encodeURIComponent(content)));
+    const body = { message, content: b64, branch: "main" };
+    if (sha) body.sha = sha;
+    return gh(`/repos/${OWNER}/${REPO}/contents/${encodeURI(path)}`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body)
+    });
+  }
+  async function ghPutBinary(path, base64, message) {
+    return gh(`/repos/${OWNER}/${REPO}/contents/${encodeURI(path)}`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ message, content: base64, branch: "main" })
+    });
+  }
+  async function ghVerify() {
+    const user = await gh("/user");
+    const repo = await gh(`/repos/${OWNER}/${REPO}`);
+    if (!repo.permissions || !repo.permissions.push) {
+      const e = new Error("Token lacks write permission on " + OWNER + "/" + REPO);
+      e.code = "WRITE_DENIED";
+      throw e;
+    }
+    return user;
+  }
+
+  /* =========================================================
+     5. Toast + Confirm
+     ========================================================= */
+  let toastTimer;
+  function toast(msg, kind) {
+    const el = document.getElementById("toast");
+    el.textContent = msg;
+    el.className = "toast is-shown" + (kind ? " toast--" + kind : "");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove("is-shown"), 3200);
+  }
+  function confirmDialog(title, body, okLabel) {
+    return new Promise(resolve => {
+      document.getElementById("confirmTitle").textContent = title;
+      document.getElementById("confirmBody").textContent = body;
+      document.getElementById("confirmOk").textContent = okLabel || "Confirm";
+      const back = document.getElementById("confirmBack");
+      back.classList.add("is-shown");
+      const close = ok => { back.classList.remove("is-shown"); resolve(ok); };
+      document.getElementById("confirmOk").onclick    = () => close(true);
+      document.getElementById("confirmCancel").onclick = () => close(false);
+      back.onclick = e => { if (e.target === back) close(false); };
+    });
+  }
+
+  /* =========================================================
+     6. Gate
+     ========================================================= */
+  async function tryEnter() {
+    const pat = store.get(STORE.pat);
+    if (!pat) return false;
+    try {
+      const user = await ghVerify();
+      store.set(STORE.user, { login: user.login });
+      document.getElementById("topbarUser").innerHTML = `Signed in as <code>${esc(user.login)}</code>`;
+      document.getElementById("gate").classList.add("is-hidden");
+      document.getElementById("topbar").style.display = "flex";
+      document.getElementById("layout").style.display = "grid";
+      return true;
+    } catch (e) {
+      store.del(STORE.pat);
+      document.getElementById("gateHint").innerHTML =
+        `<span style="color: var(--p-danger);">${gateErrorHTML(e)}</span>`;
+      return false;
+    }
+  }
+  function gateErrorHTML(e) {
+    const tokenLink = `<a href="https://github.com/settings/personal-access-tokens" target="_blank" rel="noreferrer" style="color:inherit;text-decoration:underline;">regenerate the token →</a>`;
+    switch (e.code) {
+      case "WRITE_DENIED":
+        return `Token verified, but it lacks <strong>write permission</strong>. Set <code>Repository permissions → Contents</code> to <strong>Read and write</strong>, then ${tokenLink}.`;
+      case "NOT_FOUND":
+        return `Token works, but <code>${OWNER}/${REPO}</code> isn't visible to it. In Repository access pick <em>Only select repositories</em> and choose this repo. Then ${tokenLink}.`;
+      case "BAD_TOKEN":
+        return `Token rejected (401). Make sure you copied it completely. ${tokenLink}.`;
+      default:
+        return `Verification failed: ${(e.message || "unknown error").replace(/</g, "&lt;")}`;
+    }
+  }
+  function initGate() {
+    document.getElementById("gateForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      const pat = document.getElementById("gatePat").value.trim();
+      if (!pat) return;
+      store.set(STORE.pat, pat);
+      const btn = document.getElementById("gateSubmit");
+      btn.disabled = true; btn.textContent = "Verifying...";
+      const ok = await tryEnter();
+      btn.disabled = false; btn.textContent = "Verify & continue";
+      if (ok) {
+        await loadEntries();
+        renderEntryList();
+        if (location.hash === "#new") startNew();
+      }
+    });
+    document.getElementById("signOutBtn").addEventListener("click", () => {
+      store.del(STORE.pat);
+      location.reload();
+    });
+  }
+
+  /* =========================================================
+     7. Load entries
+     ========================================================= */
+  async function loadEntries() {
+    try {
+      const { sha, text } = await ghGet(ENTRIES_PATH);
+      const data = JSON.parse(text);
+      state.entries = data.entries || [];
+      state.entriesSha = sha;
+    } catch (e) {
+      console.error(e);
+      toast(actionError("Load", e), "error");
+    }
+  }
+
+  /* =========================================================
+     8. Sidebar list
+     ========================================================= */
+  function renderEntryList() {
+    const root = document.getElementById("entryList");
+    root.innerHTML = "";
+    if (!state.entries.length) {
+      root.innerHTML = `<div style="padding: 16px; color: var(--p-text-mute); font-size: 13px;">No entries yet.</div>`;
+      return;
+    }
+    // Sort: pinned first, then date desc
+    const sorted = [...state.entries].sort((a, b) => {
+      if ((b.pinned ? 1 : 0) - (a.pinned ? 1 : 0) !== 0) return (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0);
+      return new Date(b.date) - new Date(a.date);
+    });
+    sorted.forEach(e => {
+      const el = document.createElement("div");
+      el.className = "entry-item" + (state.current && state.current.id === e.id ? " is-active" : "");
+      el.innerHTML = `
+        <div class="entry-item__meta">
+          <span>${esc(new Date(e.date).toLocaleDateString())}</span>
+          <span class="entry-item__kind">${esc(e.kind)}</span>
+          <span>${esc(e.project)}</span>
+        </div>
+        <div class="entry-item__title">
+          ${esc(e.title || "(untitled)")}
+          ${e.pinned ? '<span class="entry-item__pinned">★</span>' : ''}
+        </div>
+      `;
+      el.addEventListener("click", () => openEntry(e));
+      root.appendChild(el);
+    });
+  }
+
+  /* =========================================================
+     9. Open / new
+     ========================================================= */
+  function openEntry(e) {
+    if (state.dirty && !confirm("Discard unsaved changes?")) return;
+    state.current = JSON.parse(JSON.stringify(e));
+    state.isNew = false;
+    state.dirty = false;
+    showEditor();
+    fillForm();
+    document.getElementById("deleteBtn").style.display = "";
+    document.getElementById("editorTitle").textContent = "Edit entry";
+    renderEntryList();
+  }
+  function startNew() {
+    if (state.dirty && !confirm("Discard unsaved changes?")) return;
+    state.current = {
+      id: "",
+      slug: "",
+      date: nowISO(),
+      title: "",
+      title_zh: "",
+      project: BRAND.projects[0],
+      kind: BRAND.kinds[0],
+      tags: [],
+      body: "",
+      pinned: false,
+      published: true
+    };
+    state.isNew = true;
+    state.dirty = false;
+    showEditor();
+    fillForm();
+    document.getElementById("deleteBtn").style.display = "none";
+    document.getElementById("editorTitle").textContent = "New entry";
+    renderEntryList();
+    document.getElementById("fTitle").focus();
+  }
+  function showEditor() {
+    document.getElementById("emptyState").style.display = "none";
+    document.getElementById("editorForm").style.display = "";
+  }
+
+  /* =========================================================
+     10. Fill form / read form
+     ========================================================= */
+  function fillForm() {
+    const e = state.current;
+    document.getElementById("fTitle").value = e.title || "";
+    document.getElementById("fTitleZh").value = e.title_zh || "";
+    document.getElementById("fDate").value = isoToInput(e.date);
+    fillSelect("fProject", BRAND.projects, e.project);
+    fillSelect("fKind", BRAND.kinds, e.kind);
+    renderTags();
+    document.getElementById("fBody").value = e.body || "";
+    setPin(e.pinned);
+    setStatus("idle");
+    renderPreview();
+  }
+  function fillSelect(id, options, current) {
+    const el = document.getElementById(id);
+    el.innerHTML = "";
+    options.forEach(o => {
+      const opt = document.createElement("option");
+      opt.value = o; opt.textContent = o;
+      if (o === current) opt.selected = true;
+      el.appendChild(opt);
+    });
+  }
+  function readForm() {
+    const e = state.current;
+    e.title    = document.getElementById("fTitle").value.trim();
+    e.title_zh = document.getElementById("fTitleZh").value.trim();
+    e.date     = inputToISO(document.getElementById("fDate").value);
+    e.project  = document.getElementById("fProject").value;
+    e.kind     = document.getElementById("fKind").value;
+    e.body     = document.getElementById("fBody").value;
+    e.slug     = e.slug || slugify(e.title);
+    if (!e.id || state.isNew) e.id = genId(e.date, e.slug);
+    return e;
+  }
+
+  /* =========================================================
+     11. Tags
+     ========================================================= */
+  function renderTags() {
+    const wrap = document.getElementById("tagsContainer");
+    const input = document.getElementById("tagsInput");
+    wrap.querySelectorAll(".tag").forEach(t => t.remove());
+    (state.current.tags || []).forEach((tag, i) => {
+      const el = document.createElement("span");
+      el.className = "tag";
+      el.innerHTML = `${esc(tag)}<button type="button" aria-label="Remove tag">×</button>`;
+      el.querySelector("button").onclick = () => {
+        state.current.tags.splice(i, 1);
+        renderTags(); setDirty();
+      };
+      wrap.insertBefore(el, input);
+    });
+  }
+  function initTagsInput() {
+    const input = document.getElementById("tagsInput");
+    input.addEventListener("keydown", e => {
+      if (e.key === "Enter" || e.key === ",") {
+        e.preventDefault();
+        const v = input.value.trim().replace(/,$/, "");
+        if (v && !(state.current.tags || []).includes(v)) {
+          state.current.tags = state.current.tags || [];
+          state.current.tags.push(v);
+          renderTags(); setDirty();
+        }
+        input.value = "";
+      } else if (e.key === "Backspace" && !input.value && (state.current.tags || []).length) {
+        state.current.tags.pop();
+        renderTags(); setDirty();
+      }
+    });
+  }
+
+  /* =========================================================
+     12. Pin toggle
+     ========================================================= */
+  function setPin(on) {
+    const btn = document.getElementById("pinToggle");
+    btn.classList.toggle("is-on", !!on);
+    document.getElementById("pinLabel").textContent = on ? "Pinned to top" : "Pin to top";
+    state.current.pinned = !!on;
+  }
+  function initPinToggle() {
+    document.getElementById("pinToggle").addEventListener("click", () => {
+      setPin(!state.current.pinned);
+      setDirty();
+    });
+  }
+
+  /* =========================================================
+     13. Markdown helpers + toolbar
+     ========================================================= */
+  function wrapSelection(before, after, placeholder) {
+    const ta = document.getElementById("fBody");
+    const start = ta.selectionStart, end = ta.selectionEnd;
+    const sel = ta.value.slice(start, end) || placeholder || "";
+    const out = ta.value.slice(0, start) + before + sel + after + ta.value.slice(end);
+    ta.value = out;
+    ta.focus();
+    ta.setSelectionRange(start + before.length, start + before.length + sel.length);
+    setDirty();
+  }
+  function insertLine(prefix, placeholder) {
+    const ta = document.getElementById("fBody");
+    const start = ta.selectionStart;
+    const before = ta.value.slice(0, start);
+    const after  = ta.value.slice(start);
+    const needsNL = before.length && !before.endsWith("\n");
+    const ins = (needsNL ? "\n" : "") + prefix + (placeholder || "");
+    ta.value = before + ins + after;
+    ta.focus();
+    ta.setSelectionRange(start + ins.length - (placeholder || "").length, start + ins.length);
+    setDirty();
+  }
+  function initToolbar() {
+    document.querySelectorAll(".md-toolbar button[data-md]").forEach(b => {
+      b.addEventListener("click", () => {
+        const op = b.getAttribute("data-md");
+        switch (op) {
+          case "bold":      wrapSelection("**", "**", "bold"); break;
+          case "italic":    wrapSelection("*", "*", "italic"); break;
+          case "h2":        insertLine("## ", "Heading"); break;
+          case "h3":        insertLine("### ", "Subheading"); break;
+          case "link":      wrapSelection("[", "](https://)", "link text"); break;
+          case "code":      wrapSelection("`", "`", "code"); break;
+          case "codeblock": insertLine("```\n", "code\n```"); break;
+          case "quote":     insertLine("> ", "quote"); break;
+          case "list":      insertLine("- ", "item"); break;
+          case "hr":        insertLine("---\n", ""); break;
+          case "image":     document.getElementById("imageInput").click(); break;
+        }
+      });
+    });
+    // Keyboard shortcuts
+    document.getElementById("fBody").addEventListener("keydown", e => {
+      if (!(e.ctrlKey || e.metaKey)) return;
+      if (e.key === "b") { e.preventDefault(); wrapSelection("**", "**", "bold"); }
+      else if (e.key === "i") { e.preventDefault(); wrapSelection("*", "*", "italic"); }
+      else if (e.key === "k") { e.preventDefault(); wrapSelection("[", "](https://)", "link text"); }
+    });
+  }
+
+  /* =========================================================
+     14. Image upload
+     ========================================================= */
+  function fileToBase64(f) {
+    return new Promise((resolve, reject) => {
+      const r = new FileReader();
+      r.onload = () => resolve(String(r.result).split(",")[1]);
+      r.onerror = reject;
+      r.readAsDataURL(f);
+    });
+  }
+  function safeName(name) {
+    return name.toLowerCase().replace(/[^\w.\-]/g, "-").replace(/-+/g, "-").replace(/^-|-$/g, "");
+  }
+  async function uploadImage(file) {
+    if (!file || !file.type.startsWith("image/")) {
+      toast("Only image files supported.", "error");
+      return null;
+    }
+    setStatus("saving", "Uploading…");
+    try {
+      const b64 = await fileToBase64(file);
+      const d = new Date();
+      const folder = d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2, "0");
+      const ts = Date.now().toString(36);
+      const ext = (file.name.match(/\.[a-z0-9]+$/i) || [".png"])[0].toLowerCase();
+      const filename = ts + "-" + safeName(file.name.replace(/\.[a-z0-9]+$/i, "")) + ext;
+      const path = `${ASSETS_PREFIX}/${folder}/${filename}`;
+      await ghPutBinary(path, b64, `upload(image): ${filename}`);
+      setStatus("dirty", "Image uploaded");
+      return path;
+    } catch (e) {
+      console.error(e);
+      toast(actionError("Upload", e), "error");
+      setStatus("error", "Upload failed");
+      return null;
+    }
+  }
+  function initImageUpload() {
+    document.getElementById("imageInput").addEventListener("change", async e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const path = await uploadImage(file);
+      if (path) {
+        const ta = document.getElementById("fBody");
+        const tag = `![${file.name}](${path})`;
+        const start = ta.selectionStart;
+        ta.value = ta.value.slice(0, start) + tag + ta.value.slice(start);
+        setDirty();
+      }
+      e.target.value = "";
+    });
+    // Paste image from clipboard
+    document.getElementById("fBody").addEventListener("paste", async e => {
+      for (const item of (e.clipboardData?.items || [])) {
+        if (item.type.startsWith("image/")) {
+          e.preventDefault();
+          const file = item.getAsFile();
+          const path = await uploadImage(file);
+          if (path) {
+            const ta = e.target;
+            const tag = `![pasted](${path})`;
+            const start = ta.selectionStart;
+            ta.value = ta.value.slice(0, start) + tag + ta.value.slice(start);
+            setDirty();
+          }
+          return;
+        }
+      }
+    });
+  }
+
+  /* =========================================================
+     15. Status + dirty
+     ========================================================= */
+  function setStatus(kind, label) {
+    const el = document.getElementById("editStatus");
+    el.className = "editor__status editor__status--" + kind;
+    el.textContent = label || ({ idle: "idle", dirty: "● Unsaved changes", saving: "Saving…", saved: "Saved", error: "Error" }[kind]);
+  }
+  function setDirty() {
+    state.dirty = true;
+    setStatus("dirty");
+    renderPreview();
+  }
+
+  /* =========================================================
+     16. Preview
+     ========================================================= */
+  function renderPreview() {
+    const pv = document.getElementById("preview");
+    if (!pv.classList.contains("is-on")) return;
+    pv.innerHTML = renderMarkdown(document.getElementById("fBody").value || "");
+  }
+  function initPreviewToggle() {
+    document.getElementById("previewToggle").addEventListener("click", () => {
+      const pv = document.getElementById("preview");
+      pv.classList.toggle("is-on");
+      if (pv.classList.contains("is-on")) renderPreview();
+    });
+  }
+  // Minimal markdown — mirror of index.html's renderer
+  function renderMarkdown(src) {
+    if (!src) return "<p style='color:var(--p-text-mute);font-style:italic'>Empty</p>";
+    const blocks = [];
+    src = src.replace(/```([a-zA-Z0-9_+-]*)\n([\s\S]*?)```/g, (_, lang, body) => {
+      const i = blocks.length;
+      blocks.push(`<pre><code data-lang="${esc(lang)}">${esc(body)}</code></pre>`);
+      return ` BLOCK${i} `;
+    });
+    src = esc(src);
+    src = src.replace(/ BLOCK(\d+) /g, (_, i) => blocks[+i]);
+    src = src.replace(/^---+\s*$/gm, "<hr>");
+    src = src.replace(/^### (.+)$/gm, "<h3>$1</h3>");
+    src = src.replace(/^## (.+)$/gm,  "<h2>$1</h2>");
+    src = src.replace(/^# (.+)$/gm,   "<h2>$1</h2>");
+    src = src.replace(/(^>.*(?:\n>.*)*)/gm, m => `<blockquote>${m.replace(/^> ?/gm, "")}</blockquote>`);
+    src = src.replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, '<img alt="$1" src="$2">');
+    src = src.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noreferrer">$1</a>');
+    src = src.replace(/`([^`\n]+)`/g, "<code>$1</code>");
+    src = src.replace(/\*\*([^*\n]+)\*\*/g, "<strong>$1</strong>");
+    src = src.replace(/(^|[^\*])\*([^*\n]+)\*/g, "$1<em>$2</em>");
+    const lines = src.split("\n");
+    const out = [];
+    let i = 0;
+    while (i < lines.length) {
+      if (/^- /.test(lines[i])) {
+        const items = [];
+        while (i < lines.length && /^- /.test(lines[i])) items.push(`<li>${lines[i++].slice(2)}</li>`);
+        out.push(`<ul>${items.join("")}</ul>`);
+      } else { out.push(lines[i++]); }
+    }
+    src = out.join("\n");
+    src = src.split(/\n{2,}/).map(b => {
+      const t = b.trim();
+      if (!t) return "";
+      if (/^<(h[2-6]|ul|ol|pre|blockquote|hr|img|p)/.test(t)) return t;
+      return `<p>${t.replace(/\n/g, "<br>")}</p>`;
+    }).join("\n");
+    return src;
+  }
+
+  /* =========================================================
+     17. Publish + Delete
+     ========================================================= */
+  function actionError(verb, e) {
+    if (e.code === "WRITE_DENIED") return `${verb} denied — token can read but not write. Sign out, regenerate with Contents: Read & write, then try again.`;
+    if (e.code === "NOT_FOUND") return `${verb} failed — file or repo isn't reachable. Check token's repo access.`;
+    if (e.code === "BAD_TOKEN") return `${verb} failed — token expired. Sign out and paste a fresh one.`;
+    return `${verb} failed: ${e.message}`;
+  }
+  async function publishEntry(e) {
+    e.preventDefault();
+    const entry = readForm();
+    if (!entry.title) { toast("Title is required.", "error"); return; }
+    if (!entry.body)  { toast("Body is empty.", "error"); return; }
+
+    setStatus("saving", "Publishing…");
+    document.getElementById("publishBtn").disabled = true;
+
+    try {
+      const { sha, text } = await ghGet(ENTRIES_PATH);
+      const parsed = JSON.parse(text);
+      const arr = parsed.entries || [];
+      const idx = arr.findIndex(p => p.id === entry.id);
+      if (idx >= 0) arr[idx] = entry;
+      else          arr.unshift(entry);
+      parsed.entries = arr;
+
+      const updated = JSON.stringify(parsed, null, 2) + "\n";
+      const msg = state.isNew
+        ? `entry: add "${entry.title}" (${entry.id})`
+        : `entry: update "${entry.title}" (${entry.id})`;
+      const result = await ghPut(ENTRIES_PATH, updated, msg, sha);
+
+      state.entriesSha = result.content.sha;
+      state.entries = arr;
+      state.isNew = false;
+      state.dirty = false;
+      setStatus("saved", "Published");
+      renderEntryList();
+      document.getElementById("deleteBtn").style.display = "";
+      document.getElementById("editorTitle").textContent = "Edit entry";
+      toast("Published. Pages rebuilds in ~1 min.", "success");
+    } catch (err) {
+      console.error(err);
+      toast(actionError("Publish", err), "error");
+      setStatus("error", "Publish failed");
+    } finally {
+      document.getElementById("publishBtn").disabled = false;
+    }
+  }
+  async function deleteEntry() {
+    if (!state.current || state.isNew) return;
+    const ok = await confirmDialog(
+      "Delete this entry?",
+      `"${state.current.title}" will be removed from the site. Images stay in the repo.`,
+      "Delete"
+    );
+    if (!ok) return;
+    setStatus("saving", "Deleting…");
+    try {
+      const { sha, text } = await ghGet(ENTRIES_PATH);
+      const parsed = JSON.parse(text);
+      parsed.entries = (parsed.entries || []).filter(p => p.id !== state.current.id);
+      const updated = JSON.stringify(parsed, null, 2) + "\n";
+      await ghPut(ENTRIES_PATH, updated, `entry: delete "${state.current.title}" (${state.current.id})`, sha);
+      state.entries = parsed.entries;
+      state.current = null;
+      document.getElementById("emptyState").style.display = "";
+      document.getElementById("editorForm").style.display = "none";
+      renderEntryList();
+      toast("Deleted.", "success");
+      setStatus("saved", "Deleted");
+    } catch (err) {
+      console.error(err);
+      toast(actionError("Delete", err), "error");
+      setStatus("error", "Delete failed");
+    }
+  }
+
+  /* =========================================================
+     18. Form-change wiring
+     ========================================================= */
+  function initFormListeners() {
+    ["fTitle","fTitleZh","fDate","fProject","fKind","fBody"].forEach(id => {
+      document.getElementById(id).addEventListener("input", setDirty);
+      document.getElementById(id).addEventListener("change", setDirty);
+    });
+    document.getElementById("newBtn").addEventListener("click", startNew);
+    document.getElementById("deleteBtn").addEventListener("click", deleteEntry);
+    document.getElementById("editorForm").addEventListener("submit", publishEntry);
+    // Warn on close with unsaved
+    window.addEventListener("beforeunload", e => {
+      if (state.dirty) { e.preventDefault(); e.returnValue = ""; }
+    });
+  }
+
+  /* =========================================================
+     19. Boot
+     ========================================================= */
+  async function boot() {
+    initGate();
+    initTagsInput();
+    initPinToggle();
+    initToolbar();
+    initImageUpload();
+    initPreviewToggle();
+    initFormListeners();
+    const entered = await tryEnter();
+    if (entered) {
+      await loadEntries();
+      renderEntryList();
+      if (location.hash === "#new") startNew();
+    }
+  }
+  boot();
+  </script>
+</body>
+</html>

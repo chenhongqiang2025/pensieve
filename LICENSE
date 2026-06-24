@@ -1,0 +1,109 @@
+PROPRIETARY LICENSE — ALL RIGHTS RESERVED
+专有许可证 — 保留所有权利
+
+================================================================
+Pensieve · A personal pensieve by Chenhongqiang Richard Chen
+================================================================
+
+Copyright © 2026 Chenhongqiang Richard Chen (陈宏强).
+All rights reserved. 保留所有权利。
+
+----------------------------------------------------------------
+1. OWNERSHIP / 所有权
+----------------------------------------------------------------
+
+All source code, HTML, CSS, JavaScript, copy, design, and content
+in this repository (collectively, the "Work") are the exclusive
+intellectual property of the copyright holder.
+
+本仓库中的全部源代码、HTML、CSS、JavaScript、文案、设计、内容
+（统称"作品"）均为署名版权人专有的知识产权。
+
+The entries themselves — prompts, conversations, logs, reflections,
+references — are private working materials of the copyright holder.
+They are NOT publication-ready essays. They may be incomplete,
+exploratory, contradictory, or wrong. Treat them as a notebook,
+not a published opinion.
+
+仓库中的条目（提示词、对话、日志、随想、参考）是版权人的私人
+工作材料，不是已发表的观点。它们可能不完整、试验性、相互矛盾，
+或仅记录某一时刻的思考。请把它们视为笔记，而非定论。
+
+----------------------------------------------------------------
+2. PERMITTED USE / 许可用途
+----------------------------------------------------------------
+
+You ARE permitted to:
+  (a) View and read the source code for personal educational
+      reference.
+  (b) Visit the publicly deployed site if you happen to know
+      the URL.
+
+你被许可：
+  (a) 出于个人学习参考目的，浏览源代码。
+  (b) 在你恰好知道URL的情况下访问公开部署的站点。
+
+----------------------------------------------------------------
+3. PROHIBITED USE / 禁止用途
+----------------------------------------------------------------
+
+Without prior, explicit, written permission, you may NOT:
+
+  (a) Copy, fork, redistribute, sublicense, or mirror this Work
+      for commercial purposes.
+  (b) Republish any entry content (prompts, conversations,
+      logs, reflections, references) verbatim or in substantial
+      paraphrase, in any medium, without attribution AND consent.
+  (c) Use this Work as the basis for a competing product or
+      personal-archive product.
+  (d) Train, fine-tune, or evaluate machine learning models on
+      this Work or any of its entries, in whole or in part.
+  (e) Remove, alter, or obscure any copyright or attribution
+      notices.
+  (f) Use the Work in a manner harmful to the copyright holder's
+      reputation, projects (including but not limited to KUAKUA
+      and 3RBeauty), or business interests.
+
+未经事先明确的书面许可，你不得：
+
+  (a) 出于商业目的复制、fork、再分发、再授权、镜像作品。
+  (b) 在任何媒介中逐字或实质转述发布条目内容（提示词、对话、
+      日志、随想、参考），无论是否署名 —— 必须同时获得署名和
+      书面许可。
+  (c) 将本作品用作竞争性产品或个人档案产品的基础。
+  (d) 将本作品或其任何条目（全部或部分）用于训练、微调或
+      评估机器学习模型。
+  (e) 删除、修改或遮蔽任何版权或署名声明。
+  (f) 以损害版权人声誉、相关项目（包括但不限于 KUAKUA、
+      3RBeauty）或商业利益的方式使用本作品。
+
+----------------------------------------------------------------
+4. NO WARRANTY / 免责声明
+----------------------------------------------------------------
+
+THE WORK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.
+作品按"原样"提供，不附带任何保证。
+
+----------------------------------------------------------------
+5. GOVERNING LAW / 适用法律
+----------------------------------------------------------------
+
+This License is governed by the laws of the People's Republic of
+China, with exclusive jurisdiction at the copyright holder's
+domicile.
+
+本许可证受中华人民共和国法律管辖，并由版权人住所地法院专属
+管辖。
+
+----------------------------------------------------------------
+6. CONTACT / 联系方式
+----------------------------------------------------------------
+
+For licensing or republication permission requests, contact the
+copyright holder via the GitHub profile linked from the repository.
+
+授权或转载许可咨询，请通过仓库链接的 GitHub profile 联系版权人。
+
+================================================================
+End of License · 许可证终
+================================================================

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Pensieve">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="40%" r="70%">
+      <stop offset="0%" stop-color="#3D8079"/>
+      <stop offset="100%" stop-color="#1F4845"/>
+    </radialGradient>
+    <radialGradient id="bowl" cx="50%" cy="55%" r="45%">
+      <stop offset="0%" stop-color="#A8D4CC" stop-opacity="0.95"/>
+      <stop offset="70%" stop-color="#5C9B92" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#1F4845" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <!-- Pensieve bowl: ellipse rim + glowing memory mist inside -->
+  <ellipse cx="256" cy="300" rx="170" ry="44" fill="none" stroke="#EDE5D7" stroke-width="8" opacity="0.92"/>
+  <ellipse cx="256" cy="296" rx="160" ry="34" fill="url(#bowl)"/>
+  <!-- Bowl body — subtle shadow curve -->
+  <path d="M 96 300 Q 256 460 416 300" stroke="#EDE5D7" stroke-width="6" fill="none" opacity="0.5"/>
+  <!-- A small floating "memory" — a tiny circle rising -->
+  <circle cx="256" cy="200" r="6" fill="#EDE5D7" opacity="0.85"/>
+  <circle cx="232" cy="170" r="4" fill="#EDE5D7" opacity="0.6"/>
+  <circle cx="282" cy="160" r="3" fill="#EDE5D7" opacity="0.5"/>
+</svg>
