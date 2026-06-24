@@ -3,6 +3,24 @@
   "version": 1,
   "entries": [
     {
+      "id": "20260624-1053-kuakua-founding-brand-site-prompt",
+      "slug": "kuakua-founding-brand-site-prompt",
+      "date": "2026-06-24T02:53:00+00:00",
+      "title": "KUAKUA — founding brand site prompt",
+      "title_zh": "夸夸 — 品牌建站之初的原始提示词",
+      "project": "KuaKua",
+      "kind": "prompt",
+      "tags": [
+        "founding",
+        "brand-launch",
+        "kuakua-v1",
+        "original-prompt"
+      ],
+      "body": "## Context\n\n这是 KUAKUA 夸夸品牌官网最初的 **founding prompt**。2026-06-23 下午，我给 Claude Code 建了 `【KuaKua】` 文件夹，发了下面这段提示词，让它从零开始把整个品牌站做出来。约 30 分钟后 v1.0.0 上线 GitHub Pages，第二天迭代到 v1.1.2 + Journal CMS + iOS PWA + admin 后台。\n\n整个 KUAKUA 项目的所有视觉风格、文案基调、技术架构、商业定位 —— 全都生长自下面这一段。\n\n## The prompt (verbatim)\n\n```\n我给你建了个文件夹：【KuaKua】\nC:\\Users\\HongQiangChen\\Projects\\Hong Qiang Chen\\【项目】\\【KuaKua】\n这是我陳宏强Chenhongqiang RichardChen，和刘婷liuting TinaLiu的2026年的公司品牌\n这是创建于2026年的公司品牌。\n主打的是内容IP → 品牌IP → 生活方式品牌（Lifestyle Brand）；能量提升，正向心理暗示方向宗旨。\n\n细节偏以下内容：\n我觉得这个方向有一个很大的优势：定位18岁以上高质高知的时尚中产女性，\n卖的不是\"肯定语\"，而是卖一种身份认同（Identity）。\n很多做每日肯定（Affirmation）账号的人最后都变成了鸡汤号，因为他们卖的是内容。\n而如果做成欧美白女时尚风格，本质上卖的是：\n「我是一个能量很高、很爱自己、很漂亮、很自律、很有价值的人」\n用户买的不是一句话，而是在购买这个身份。\n这就有机会做成：\n内容IP → 品牌IP → 生活方式品牌（Lifestyle Brand）\n路线类似：\nRhode = 皮肤状态\nAlo = 高能量运动女孩\nSkims = 性感自信\nLululemon = 成长型女性\n你的品牌 = Self-love / Positive Energy Girl\n这条路在中国反而还没被认真做过。\n\n一、项目重新定位\n不要叫：每日肯定自己\n而应该叫：夸夸Up Up\n\nSlogan：\nEvery day, become your own favorite person.\n或者：Pretty mind. Pretty life.\n或者：Romanticize yourself.\n\n核心价值：自我欣赏\n不是：自律 / 成功 / 搞钱\n而是：我值得被爱 / 我很美 / 我很有魅力 / 我越来越健康 / 我拥有好能量\n\n更接近欧美女孩喜欢的：\nSelf-love / Soft life / High vibration / Feminine energy\n\n账号1：夸夸Up Up\n主号内容：\n类型1：镜子肯定语\n类型2：睡前肯定语\n类型3：钱包肯定语（针对财富女孩）\n\n第一阶段变现（月收入1万-3万）：先卖数字产品（毛利最高）\n- 手机壁纸 / 电子日历 / app（感恩记录、情绪记录、每日肯定）\n- 电子书《365条高能量女孩肯定语》\n\n第二阶段变现（月收入3万-10万）：开始做实体\n- 用户已经认可IP，手机壳/保温杯/笔记本等\n- 用户不是在买杯子，而是在买身份标签\n\n最终形态：AI驱动的女性生活方式品牌\n结构：内容流量 → Affirmation数据库 → 数字产品 → 周边产品 → 品牌 → 会员体系 → 订阅服务\n\n你的任务是参考 lululemon, alo, Rhode, skims 的官网，然后帮我做好一个更好更美的公司网站，\n我们是夸夸 kuakua 品牌。中英文是必须的，商业化、企业级是必须的。\n你去查 skill，我们这个网站就是一个 html，可以 GitHub Pages 部署，可以公网访问，可以升级可以维护，\n比欧莱雅还美，专业、大气、美丽。我们以后要永久用于公司的网站进行永久的国际化维护，你懂了吗？\n需要有会员注册和登录等等。需要国际化。需要考虑我们后期升级维护和进行公司内容的推广、宣传、展示。\n去看看 lululemon, alo, Rhode，懂了吗？\n\n先用 1.0 版本：国际化 / 中英文一键切换 / 明暗色切换。\n```\n\n## What it produced\n\n- **v1.0.0 KUAKUA 品牌官网** —— 单 `index.html`，中英双语 + 明暗主题切换\n- 七大区块：Hero · Manifesto · Four Pillars · Affirmations carousel · Products · Founders · Footer\n- 视觉系统：Cormorant Garamond 衬线斜体 + Inter + 玫瑰金/米白配色\n- Live: <https://chenhongqiang2025.github.io/kuakua/>\n- 后续迭代：v1.1.0 加 Journal + admin，v1.1.1 iOS PWA，v1.1.2 Token 写权限 gate\n\n## Why it worked\n\n1. **给了清楚的品牌定位** —— 不是卖肯定语，是卖身份认同（Identity）。这一句话决定了视觉、文案、所有交互的基调。\n2. **给了具体参照系** —— `Rhode / Alo / Skims / Lululemon`。比\"好看大气\"准确 100 倍，Claude 有具体的美学标杆。\n3. **给了生意逻辑** —— 内容 IP → 品牌 IP → Lifestyle Brand 三阶段路径。让网站架构匹配长期商业目标。\n4. **给了业务红线** —— 中英、企业级、可维护、可升级、永久使用。这些约束驱动了\"零 npm 依赖 + 单 HTML + 静态托管\"的架构选择。\n5. **给了 slogan 候选让它挑** —— `Romanticize yourself.` / `Pretty mind. Pretty life.` / `Every day, become your own favorite person.` 三选一，Claude 不用瞎猜品牌口吻。\n6. **最后一句话定 scope** —— \"先用 1.0 版本\"。防止 AI 一口气堆所有功能。\n\n## Lessons for future prompts\n\n- 在让 AI 做**品牌设计**前，自己先把定位想清楚。AI 替代不了品牌战略。\n- **参照系比形容词管用**。\"像 Rhode 一样克制\" >> \"好看大气\"。\n- 用**业务阶段**框范围（Phase 1→2→3），AI 才知道什么该做、什么先别做。\n- 最后一句话给 scope（\"先用 1.0\"），让 AI 克制。\n- 给两到三个 slogan 候选 —— 比让它从空白生成更靠谱，也保留你的决定权。\n\n## See also\n\n- KuaKua 网站 → <https://chenhongqiang2025.github.io/kuakua/>\n- KuaKua 仓库 → <https://github.com/chenhongqiang2025/kuakua>\n- KuaKua 工作台 → <https://github.com/chenhongqiang2025/kuakua/blob/main/工作台.md>\n",
+      "pinned": true,
+      "published": true
+    },
+    {
       "id": "20260624-1600-pensieve-launch",
       "slug": "pensieve-launch",
       "date": "2026-06-24T16:00:00+08:00",
@@ -10,7 +28,11 @@
       "title_zh": "思之器诞生",
       "project": "Pensieve",
       "kind": "log",
-      "tags": ["launch", "meta", "self-reference"],
+      "tags": [
+        "launch",
+        "meta",
+        "self-reference"
+      ],
       "pinned": true,
       "published": true,
       "body": "Today I built a Pensieve.\n\nIn the books, a Pensieve is a stone basin that holds the memories you take out of your head — so you can examine them later, from outside yourself, with the distance time gives.\n\nThat's what this site is.\n\n## Why\n\nI'm building multiple things in parallel — **3RBeauty**, **KUAKUA 夸夸**, and whatever comes next. Every project generates a long trail of artifacts:\n\n- the prompts I used to think things through with Claude\n- the conversations that produced the actual decisions\n- the iteration logs (v1.0 → v1.1.0 → v1.1.2…)\n- screenshots of weird bugs\n- the random reflections that don't fit anywhere else\n\nIf I don't put these somewhere durable, they evaporate. WeChat history disappears. Notion gets reorganized. Old chats get truncated by context limits.\n\nThe Pensieve fixes that. **One place. Forever owned. Searchable.**\n\n## What lives here\n\nFive kinds of entries:\n\n- **`log`** — a dated milestone or progress note (\"v1.1.2 shipped\", \"first revenue\", \"feature X considered and rejected\")\n- **`prompt`** — a prompt I wrote that turned out to be useful, with the reason it worked\n- **`conversation`** — a Claude/ChatGPT/agent conversation pasted in raw, so I can find it again\n- **`reflection`** — meta thoughts that don't belong in any project's repo\n- **`reference`** — useful URLs, articles, snippets I want to be able to find again\n\nFiltered by project, by kind, by tag, by full-text search.\n\n## Architecture\n\nSame stack as KUAKUA, on purpose:\n\n- Single `index.html` + `admin.html`, no build step\n- Content in `data/entries.json`, versioned in git\n- Admin uses a GitHub PAT to commit straight from the browser\n- Hosted on GitHub Pages\n- Installable to iPhone as a PWA\n- All durable; will outlive me\n\nThe `BRAND` object at the top of `index.html` makes the whole site re-skinnable — if I ever start a fourth project, I fork this, change five lines, and have a new pensieve in 10 minutes.\n\n## The first entry is always the hardest\n\nBut it's done. Now I write."
