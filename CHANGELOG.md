@@ -7,7 +7,7 @@ All notable changes to Pensieve are documented here. Format follows [Keep a Chan
 
 ### Added · Initial release
 
-The first version of Pensieve — a personal pensieve for prompts, conversations, and logs across all projects of Chenhongqiang Richard Chen.
+The first version of Pensieve — a personal pensieve for prompts, conversations, and logs across all projects of Richard Chen.
 
 **Public site (`index.html`):**
 
