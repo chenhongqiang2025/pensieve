@@ -118,5 +118,5 @@ Two static HTML files. Public `index.html` fetches `data/entries.json` at runtim
 
 ---
 
-© 2026 Chenhongqiang Richard Chen. All rights reserved.
+© 2026 Richard Chen. All rights reserved.
 See [LICENSE](./LICENSE).
