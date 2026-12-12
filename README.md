@@ -1,6 +1,6 @@
 # Pensieve
 
-A personal pensieve for **陈宏强 Richard Chen** —
+A personal pensieve for **Richard Chen** —
 a single durable place to archive prompts, conversations,
 iteration logs, reflections, and references across all my projects.
 
